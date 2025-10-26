@@ -1,0 +1,28 @@
+services:
+  webapi:
+    build: .
+    container_name: autentication_api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=AuthDb;Username=postgres;Password=YourPassword123!
+    volumes:
+      - ./appsettings.json:/app/appsettings.json
+
+  db:
+    image: postgres:16
+    container_name: auth_postgres
+    environment:
+      POSTGRES_DB: AuthDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: YourPassword123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - auth_data:/var/lib/postgresql/data
+
+volumes:
+  auth_data:
